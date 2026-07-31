@@ -6,6 +6,8 @@
 
 将 Markdown 法学论文/法律文档一键转换为 Word (.docx)，支持《中国法学》《中国社会科学》和课程论文三种格式。
 
+仓库同时提供可选的 `format-cn-law-paper` 融合技能：保留 `md2docx` 的确定性期刊排版，并在转换后使用 OfficeCLI 完成 OOXML 规范化、结构验证、问题检查、文本核对和预览。
+
 ## ✨ 核心功能
 
 | 功能 | 说明 |
@@ -100,6 +102,36 @@ ln -s ~/.claude/tools/md2docx ~/.claude/skills/md2docx
 ```
 
 然后对 AI 说：「把这个 md 转成 word」即可。
+
+### 作为 ChatGPT / Codex Desktop 融合技能使用
+
+先安装 [OfficeCLI](https://github.com/iOfficeAI/OfficeCLI)，确保 `officecli` 位于 `PATH`，并安装融合技能。当前流程已针对 OfficeCLI `v1.0.143` 完成验证；使用其他版本时应重新执行结构和视觉验收。
+
+```bash
+mkdir -p ~/.codex/skills
+cp -R skills/format-cn-law-paper ~/.codex/skills/format-cn-law-paper
+```
+
+融合脚本还需要 Python `lxml`：
+
+```bash
+python3 -m pip install lxml
+```
+
+新建 ChatGPT/Codex Desktop 任务后，可直接要求：
+
+```text
+使用 $format-cn-law-paper 把论文.md 转换为《中国法学》格式并完成核验。
+```
+
+也可直接运行：
+
+```bash
+python3 skills/format-cn-law-paper/scripts/format_and_qa.py \
+  论文.md 论文-中国法学.docx --journal faxue
+```
+
+融合技能不会覆盖原始 Markdown。复杂 DOCX 中如存在真实脚注、修订、批注、域或嵌入对象，不会静默执行有损的 DOCX→Markdown→DOCX 往返转换。
 
 ### 命令行使用
 
@@ -201,6 +233,7 @@ Word (.docx) ✅
 | `course-paper-format.py` | 课程论文格式处理器 |
 | `strip-color.lua` | Pandoc 颜色剥离过滤器 |
 | `SKILL.md` | AI Skill 定义文件 |
+| `skills/format-cn-law-paper/` | ChatGPT/Codex Desktop 的 OfficeCLI 融合技能 |
 | `tests/` | 引用解析与 DOCX OOXML 回归测试 |
 
 ## 测试

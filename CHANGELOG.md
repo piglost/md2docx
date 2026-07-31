@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- Add the optional `format-cn-law-paper` skill for ChatGPT/Codex Desktop, combining deterministic journal formatting with OfficeCLI validation, issue inspection, text checks, footnote queries, and visual preview.
+- Normalize strict WordprocessingML child ordering and remove dangling style inheritance before OfficeCLI validation without changing journal content or layout.
+- Recognize `核心参考文献` as a reference-section title.
+- Disable Pandoc smart-punctuation conversion to preserve source punctuation.
+- Add regression coverage for the new reference heading and Pandoc reader configuration.
+
 ## v0.3.2 - 2026-06-21
 
 - Change《中国法学》body text from Fangzheng Shusong to Songti.

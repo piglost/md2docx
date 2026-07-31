@@ -102,7 +102,7 @@ def normalize_font_to_songti(docx_path: str) -> bool:
 
 # ── 配置 ──────────────────────────────────────────────
 REF_SECTION_TITLES = [
-    "参考文献", "参考文献与注释", "参考书目",
+    "参考文献", "核心参考文献", "参考文献与注释", "参考书目",
     "References", "Bibliography",
     "注释", "尾注",
 ]
@@ -479,7 +479,7 @@ def get_pandoc_cmd(input_md: str, output_docx: str, reference_doc: str | None = 
         "pandoc",
         input_md,
         "-o", output_docx,
-        "--from", "markdown+footnotes+smart",
+        "--from", "markdown+footnotes",
         "--to", "docx",
         "--lua-filter", str(STRIP_COLOR_FILTER),
         # 确保脚注正常工作

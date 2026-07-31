@@ -87,6 +87,18 @@ class PreprocessTests(unittest.TestCase):
         result = preprocess("Text [1] next.\n\n## 参考文献\n1. Source\n")
         self.assertIn("Text [^1] next.", result)
 
+    def test_core_reference_section_title_is_supported(self):
+        result = preprocess("正文[1]。\n\n## 核心参考文献\n1. 文献一\n")
+        self.assertIn("正文[^1]", result)
+        self.assertIn("[^1]: 文献一", result)
+
+    def test_pandoc_reader_does_not_enable_smart_punctuation(self):
+        command = md2docx.get_pandoc_cmd("input.md", "output.docx")
+        self.assertEqual(
+            command[command.index("--from") + 1],
+            "markdown+footnotes",
+        )
+
     def test_inline_code_is_not_treated_as_citation(self):
         result = preprocess(
             "数组下标 `items[1]`，引用为 [1]。\n\n## 参考文献\n1. 文献一\n"
